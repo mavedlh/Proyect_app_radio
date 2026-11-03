@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop&Radio - Tienda</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Top Bar -->
+        <header class="app-header">
+            <div>
+                <h1 class="brand-title-sm">Shop<span>&</span>Radio</h1>
+                <p class="header-sub">Tus compras favoritas, con buena música.</p>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn"><i class="fa-regular fa-user"></i></button>
+                <button class="icon-btn badge"><i class="fa-regular fa-bell"></i></button>
+            </div>
+        </header>
+
+        <!-- Buscador -->
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar productos, marcas...">
+        </div>
+
+        <!-- Categorías -->
+        <div class="categories-grid">
+            <div class="cat-item"><div class="cat-icon purp"><i class="fa-solid fa-shirt"></i></div><span>Ropa</span></div>
+            <div class="cat-item"><div class="cat-icon blue"><i class="fa-solid fa-mobile-screen"></i></div><span>Tecnología</span></div>
+            <div class="cat-item"><div class="cat-icon green"><i class="fa-solid fa-house"></i></div><span>Hogar</span></div>
+            <div class="cat-item"><div class="cat-icon pink"><i class="fa-solid fa-wand-magic-sparkles"></i></div><span>Belleza</span></div>
+        </div>
+
+        <!-- Banner Oferta -->
+        <div class="promo-card">
+            <div>
+                <h3>Lo que te gusta,<br><span>en un solo lugar</span></h3>
+                <button class="btn-promo">Ver ofertas</button>
+            </div>
+            <i class="fa-solid fa-gift promo-gift-icon"></i>
+        </div>
+
+        <!-- Recomendados -->
+        <section class="section-recommended">
+            <div class="section-title">
+                <h4>Recomendados para ti</h4>
+                <a href="#">Ver todos &gt;</a>
+            </div>
+
+            <div class="product-cards-grid">
+                <div class="card-item">
+                    <div class="img-placeholder"><i class="fa-solid fa-headphones"></i></div>
+                    <h5>Audífonos</h5>
+                    <p class="price">$149.900</p>
+                </div>
+                <div class="card-item">
+                    <div class="img-placeholder"><i class="fa-solid fa-stopwatch"></i></div>
+                    <h5>Smartwatch</h5>
+                    <p class="price">$199.900</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Radio Bar -->
+        <div class="purple-radio-player">
+            <div class="radio-info">
+                <div class="music-icon"><i class="fa-solid fa-music"></i></div>
+                <div>
+                    <span class="sub-text">Ahora suena en tu radio</span>
+                    <strong>Good Days - SZA</strong>
+                </div>
+            </div>
+            <button class="play-btn" onclick="togglePlay()"><i class="fa-solid fa-pause"></i></button>
+        </div>
+    </div>
+
+</body>
+</html>

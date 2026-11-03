@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop&Radio - Iniciar Sesión</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="center-body">
+
+    <div class="welcome-card align-left">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+
+        <h2 class="login-title">¡Qué bueno verte de nuevo!</h2>
+        <p class="login-subtitle">Inicia sesión para seguir comprando y escuchando tu música favorita.</p>
+
+        <form onsubmit="event.preventDefault(); window.location.href='tienda.html';" class="login-form">
+            <div class="input-group">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" placeholder="Correo o usuario" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" placeholder="Contraseña" required>
+                <i class="fa-regular fa-eye eye-icon"></i>
+            </div>
+            <span class="hint">* Mínimo 8 caracteres, 1 mayúscula y 1 número.</span>
+
+            <div class="form-options">
+                <label><input type="checkbox"> Recordar mi cuenta</label>
+                <a href="#" class="forgot-pass">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn-primary">Iniciar sesión</button>
+        </form>
+
+        <div class="divider"><span>o continúa con</span></div>
+
+        <div class="social-login">
+            <button class="btn-social google">G</button>
+            <button class="btn-social apple"><i class="fa-brands fa-apple"></i></button>
+            <button class="btn-social facebook"><i class="fa-brands fa-facebook-f"></i></button>
+        </div>
+
+        <p class="login-link-text">
+            ¿No tienes una cuenta? <a href="#">Regístrate</a>
+        </p>
+    </div>
+
+</body>
+</html>

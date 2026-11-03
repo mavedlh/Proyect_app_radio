@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+    --bg-pink: #fbf2fd;
+    --purple-main: #8a05be;
+    --purple-light: #a855f7;
+    --indigo-text: #2e1065;
+    --gray-bg: #f3f4f6;
+    --text-muted: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background-color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.center-body {
+    background: linear-gradient(180deg, #fdf2fe 0%, #f0f5ff 100%);
+}
+
+/* Contenedor Mockup App */
+.welcome-card, .app-container {
+    width: 100%;
+    max-width: 380px;
+    background: #fdf6fe;
+    min-height: 680px;
+    border-radius: 32px;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.welcome-card.align-left {
+    align-items: flex-start;
+}
+
+/* Tipografías */
+.brand-title {
+    font-size: 2rem;
+    color: var(--indigo-text);
+    font-weight: 700;
+}
+.brand-title span { color: #ec4899; }
+
+.brand-title-sm {
+    font-size: 1.4rem;
+    color: var(--indigo-text);
+    font-weight: 700;
+}
+.brand-title-sm span { color: #ec4899; }
+
+.brand-sub {
+    text-align: center;
+    color: var(--indigo-text);
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* Imagen Hero Bienvenida */
+.hero-image-container {
+    margin: 2.5rem 0;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.welcome-hero-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Puntos */
+.dots-indicator {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2rem;
+}
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e9d5ff;
+}
+.dot.active {
+    background: var(--purple-main);
+    width: 10px;
+    height: 10px;
+}
+
+/* Botones */
+.btn-primary {
+    width: 100%;
+    background: var(--purple-main);
+    color: white;
+    border: none;
+    padding: 0.9rem;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 8px 16px rgba(138, 5, 190, 0.25);
+    cursor: pointer;
+}
+
+.login-link-text {
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.login-link-text a {
+    color: var(--purple-main);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Login Styles */
+.back-btn {
+    color: var(--indigo-text);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+.login-title {
+    font-size: 1.5rem;
+    color: var(--indigo-text);
+    margin-bottom: 0.3rem;
+}
+.login-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.login-form { width: 100%; }
+
+.input-group {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    color: #94a3b8;
+}
+.input-group input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+}
+
+.hint {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+.forgot-pass {
+    color: var(--purple-main);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.divider {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    line-height: 0.1em;
+    margin: 1.5rem 0;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+.divider span { background: #fdf6fe; padding: 0 10px; }
+
+.social-login {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+.btn-social {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: white;
+    cursor: pointer;
+    font-weight: 700;
+    color: #475569;
+}
+.btn-social.google { color: #ea4335; }
+
+/* Dashboard / Tienda Styles */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.header-sub { font-size: 0.75rem; color: var(--text-muted); }
+.header-icons { display: flex; gap: 0.5rem; }
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #f3e8ff;
+    color: var(--purple-main);
+}
+
+.search-bar {
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #94a3b8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    margin-bottom: 1.2rem;
+}
+.search-bar input { border: none; outline: none; width: 100%; font-size: 0.85rem; }
+
+.categories-grid {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 1.2rem;
+}
+.cat-item { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; color: var(--indigo-text); }
+.cat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+}
+.cat-icon.purp { background: #f3e8ff; color: #a855f7; }
+.cat-icon.blue { background: #e0f2fe; color: #0284c7; }
+.cat-icon.green { background: #dcfce7; color: #16a34a; }
+.cat-icon.pink { background: #ffe4e6; color: #e11d48; }
+
+.promo-card {
+    width: 100%;
+    background: #fbcfe8;
+    border-radius: 20px;
+    padding: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+.promo-card h3 { font-size: 0.95rem; color: var(--indigo-text); }
+.promo-card h3 span { color: #db2777; }
+.btn-promo {
+    background: var(--purple-main);
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+.promo-gift-icon { font-size: 2.5rem; color: #a855f7; }
+
+.section-recommended { width: 100%; }
+.section-title { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.8rem; }
+.section-title h4 { color: var(--indigo-text); }
+.section-title a { color: var(--purple-main); text-decoration: none; font-weight: 700; }
+
+.product-cards-grid { display: flex; gap: 0.8rem; width: 100%; }
+.card-item {
+    background: white;
+    border-radius: 16px;
+    padding: 0.8rem;
+    width: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.img-placeholder {
+    background: #f1f5f9;
+    height: 90px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+}
+.card-item h5 { font-size: 0.8rem; color: var(--indigo-text); }
+.card-item .price { font-size: 0.8rem; color: var(--purple-main); font-weight: 700; margin-top: 0.2rem; }
+
+/* Reproductor Flotante Morado */
+.purple-radio-player {
+    width: calc(100% - 2rem);
+    background: #a800e0;
+    position: absolute;
+    bottom: 1rem;
+    border-radius: 20px;
+    padding: 0.7rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 8px 20px rgba(168, 0, 224, 0.3);
+}
+.radio-info { display: flex; align-items: center; gap: 0.8rem; }
+.music-icon {
+    background: rgba(255,255,255,0.2);
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.sub-text { font-size: 0.65rem; display: block; opacity: 0.8; }
+.radio-info strong { font-size: 0.75rem; }
+.play-btn {
+    background: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #a800e0;
+    cursor: pointer;
+}
