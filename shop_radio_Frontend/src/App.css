@@ -1,0 +1,39 @@
+/* Archivo: src/App.css
+   Propósito: Estilos básicos y ordenados para el módulo front-end de Shop&Radio. */
+
+.shop-radio-app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.shop-radio-app section {
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.lista-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tarjeta-producto {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.mensaje-error {
+  color: #b91c1c;
+  font-weight: bold;
+}
+
+.mensaje-confirmacion {
+  color: #15803d;
+  font-weight: bold;
+}
