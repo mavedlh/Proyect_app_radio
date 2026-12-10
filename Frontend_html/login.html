@@ -15,7 +15,7 @@
         <h2 class="login-title">¡Qué bueno verte de nuevo!</h2>
         <p class="login-subtitle">Inicia sesión para seguir comprando y escuchando tu música favorita.</p>
 
-        <form onsubmit="event.preventDefault(); window.location.href='tienda.html';" class="login-form">
+        <form id="form-login" class="login-form">
             <div class="input-group">
                 <i class="fa-regular fa-user"></i>
                 <input type="text" placeholder="Correo o usuario" required>
@@ -48,6 +48,72 @@
             ¿No tienes una cuenta? <a href="#">Regístrate</a>
         </p>
     </div>
+<p id="mensaje-error" style="color: #dc2626; font-size: 13px; margin-top: 8px; display: none;"></p>
 
+<script>
+  (function () {
+    const formLogin = document.getElementById("form-login");
+    if (!formLogin) return;
+
+    const campoUsuario = formLogin.querySelector('input[type="text"], input[type="email"]');
+    const campoPassword = formLogin.querySelector('input[type="password"]');
+    const botonSubmit = formLogin.querySelector('button[type="submit"], input[type="submit"]');
+
+    let mensajeError = document.getElementById("mensaje-error");
+    if (!mensajeError) {
+      mensajeError = document.createElement("p");
+      mensajeError.id = "mensaje-error";
+      mensajeError.style.cssText =
+        "color: #dc2626; font-size: 13px; margin-top: 10px; text-align: center; display: none; width: 100%;";
+      if (botonSubmit && botonSubmit.parentNode) {
+        botonSubmit.parentNode.insertBefore(mensajeError, botonSubmit.nextSibling);
+      } else {
+        formLogin.appendChild(mensajeError);
+      }
+    }
+
+    function validarContrasena(password) {
+      const tieneLongitud = password.length >= 8;
+      const tieneMayuscula = /[A-Z]/.test(password);
+      const tieneNumero = /[0-9]/.test(password);
+      return tieneLongitud && tieneMayuscula && tieneNumero;
+    }
+
+    function mostrarError(texto) {
+      mensajeError.textContent = texto;
+      mensajeError.style.display = "block";
+    }
+
+    function ocultarError() {
+      mensajeError.textContent = "";
+      mensajeError.style.display = "none";
+    }
+
+    formLogin.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+
+      const usuario = campoUsuario ? campoUsuario.value.trim() : "";
+      const password = campoPassword ? campoPassword.value : "";
+
+      if (!usuario) {
+        mostrarError("Por favor ingresa tu correo.");
+        return;
+      }
+
+      if (!usuario.includes("@")) {
+        mostrarError("El correo debe incluir '@'.");
+        return;
+      }
+
+      if (!validarContrasena(password)) {
+        mostrarError("La contraseña debe tener mínimo 8 caracteres, 1 mayúscula y 1 número.");
+        return;
+      }
+
+      ocultarError();
+      window.location.href = "tienda.html";
+    });
+  })();
+</script>
 </body>
 </html>

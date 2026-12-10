@@ -78,6 +78,145 @@
             <button class="play-btn" onclick="togglePlay()"><i class="fa-solid fa-pause"></i></button>
         </div>
     </div>
+<script>
+  (function () {
+    const appContainer = document.querySelector(".app-container");
+    if (!appContainer) return;
 
+    const searchBar = document.querySelector(".search-bar");
+    const searchInput = searchBar ? searchBar.querySelector('input[type="text"]') : null;
+
+    const avisoTienda = document.createElement("p");
+    avisoTienda.id = "aviso-tienda";
+    avisoTienda.style.cssText =
+      "margin: 8px 0 12px; font-size: 13px; color: #3b1e6d; text-align: center; display: none;";
+
+    if (searchBar && searchBar.parentNode) {
+      searchBar.parentNode.insertBefore(avisoTienda, searchBar.nextSibling);
+    } else {
+      appContainer.prepend(avisoTienda);
+    }
+
+    function mostrarAviso(texto, esError = false) {
+      avisoTienda.textContent = texto;
+      avisoTienda.style.color = esError ? "#dc2626" : "#3b1e6d";
+      avisoTienda.style.display = "block";
+    }
+
+    function ocultarAviso() {
+      avisoTienda.textContent = "";
+      avisoTienda.style.display = "none";
+    }
+
+    const tarjetasProducto = Array.from(document.querySelectorAll(".card-item"));
+    const tarjetasCategoria = Array.from(document.querySelectorAll(".cat-item"));
+
+    function restaurarTodo() {
+      tarjetasProducto.forEach((card) => {
+        card.style.display = "";
+      });
+      tarjetasCategoria.forEach((cat) => {
+        cat.style.display = "";
+      });
+    }
+
+    function ejecutarBusqueda() {
+      if (!searchInput) return;
+
+      const texto = searchInput.value.trim();
+      const textoMinuscula = texto.toLowerCase();
+
+      if (texto === "") {
+        restaurarTodo();
+        ocultarAviso();
+        return;
+      }
+
+      if (texto.length < 2) {
+        mostrarAviso("Escribe al menos 2 caracteres para buscar.", true);
+        return;
+      }
+
+      if (!/^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s]+$/.test(texto)) {
+        mostrarAviso("El buscador no admite caracteres especiales.", true);
+        return;
+      }
+
+      let coincidenciasProductos = 0;
+      tarjetasProducto.forEach((card) => {
+        const coincide = card.textContent.toLowerCase().includes(textoMinuscula);
+        card.style.display = coincide ? "" : "none";
+        if (coincide) coincidenciasProductos++;
+      });
+
+      let coincidenciasCategorias = 0;
+      tarjetasCategoria.forEach((cat) => {
+        const coincide = cat.textContent.toLowerCase().includes(textoMinuscula);
+        cat.style.display = coincide ? "" : "none";
+        if (coincide) coincidenciasCategorias++;
+      });
+
+      const total = coincidenciasProductos + coincidenciasCategorias;
+
+      if (total === 0) {
+        mostrarAviso(`No se encontraron resultados para "${texto}".`, true);
+      } else if (coincidenciasCategorias > 0 && coincidenciasProductos === 0) {
+        mostrarAviso(`Categoría encontrada para "${texto}".`, false);
+      } else {
+        mostrarAviso(`Mostrando ${total} resultado(s) para "${texto}".`, false);
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", ejecutarBusqueda);
+      searchInput.addEventListener("keydown", function (evento) {
+        if (evento.key === "Enter") {
+          evento.preventDefault();
+          ejecutarBusqueda();
+        }
+      });
+    }
+
+    let reproduciendo = true;
+    const playBtn = document.querySelector(".play-btn");
+    const playIcon = playBtn ? playBtn.querySelector("i") : null;
+    const radioSubText = document.querySelector(".purple-radio-player .sub-text");
+
+    window.togglePlay = function () {
+      reproduciendo = !reproduciendo;
+
+      if (reproduciendo) {
+        if (playIcon) playIcon.className = "fa-solid fa-pause";
+        if (radioSubText) radioSubText.textContent = "Ahora suena en tu radio";
+        mostrarAviso("Radio activa: reproduciendo Good Days - SZA.", false);
+      } else {
+        if (playIcon) playIcon.className = "fa-solid fa-play";
+        if (radioSubText) radioSubText.textContent = "Radio en pausa";
+        mostrarAviso("Radio pausada.", false);
+      }
+    };
+
+    document.querySelectorAll(".cat-item").forEach((cat) => {
+      cat.addEventListener("click", function () {
+        const nombreCat = cat.textContent.trim();
+        mostrarAviso(`Categoría seleccionada: ${nombreCat}.`, false);
+      });
+    });
+
+    const btnPromo = document.querySelector(".btn-promo");
+    if (btnPromo) {
+      btnPromo.addEventListener("click", function () {
+        mostrarAviso("Mostrando ofertas destacadas de Shop&Radio.", false);
+      });
+    }
+
+    document.querySelectorAll(".header-icons .icon-btn").forEach((btn, index) => {
+      btn.addEventListener("click", function () {
+        const mensaje = index === 0 ? "Perfil de usuario abierto." : "Notificaciones de Shop&Radio.";
+        mostrarAviso(mensaje, false);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
